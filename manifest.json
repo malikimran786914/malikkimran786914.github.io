@@ -1,0 +1,16 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "804 Empire Tycoon",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "804 Empire Tycoon",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "Play Tycoon Empire 804 Pro Max - an immersive web-based economic simulation &amp; idle tycoon game! Build your empire, trade crypto &amp; stocks, spin the VIP casino wheel, play blackjack, manage real estate, upgrade AI trading bots, and dominate the market in this ultimate free-to-play strategy tycoon experience!",
+  "id": "/empire-tycoon",
+  "categories": [
+    "games"
+  ]
+}
