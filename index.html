@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tycoon Empire: Tycoon_Empire_804</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #151b22, #010409);
+            color: white;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            text-align: center;
+            padding: 10px 6px;
+            user-select: none;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            max-width: 480px;
+            margin: 0 auto 10px auto;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            flex: 1;
+            min-width: 55px;
+            padding: 7px 2px;
+            font-weight: bold;
+            font-size: 8px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            background: #21262d;
+            box-shadow: 0 4px 0 #161b22;
+            transition: all 0.2s;
+        }
+        .nav-btn.active {
+            background: linear-gradient(180deg, #58a6ff, #1f6feb);
+            color: #fff;
+            box-shadow: 0 4px 0 #0952cc;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 480px;
+            margin: 0 auto 8px auto;
+            background: linear-gradient(180deg, #1f242c, #111418);
+            padding: 8px 12px;
+            border-radius: 10px;
+            box-shadow: 0 5px 0 #080a0d, 0 10px 15px rgba(0,0,0,0.6);
+            border: 1px solid #30363d;
+        }
+        .audio-btn {
+            background: linear-gradient(180deg, #8b949e, #484f58); 
+            border: none; padding: 6px 12px; 
+            border-radius: 6px; font-size: 11px; color: white; cursor: pointer;
+            box-shadow: 0 3px 0 #21262d;
+        }
+
+        .news-ticker {
+            max-width: 480px;
+            margin: 0 auto 10px auto;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 10.5px;
+            color: #f1e05a;
+            font-weight: bold;
+            text-align: left;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.8);
+        }
+        
+        .profile-card {
+            background: linear-gradient(135deg, #161b22, #0d1117);
+            max-width: 480px;
+            margin: 0 auto 10px auto;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border-left: 4px solid #d29922;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            border: 1px solid #30363d;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .profile-card:active { transform: scale(0.98); }
+        .profile-left { display: flex; align-items: center; gap: 10px; }
+        .avatar-display {
+            width: 42px; height: 42px; font-size: 24px; background: rgba(255,255,255,0.05);
+            border-radius: 50%; border: 2px solid #d29922; display: flex; align-items: center;
+            justify-content: center; overflow: hidden; object-fit: cover;
+        }
+        .profile-info { text-align: left; font-size: 12px; }
+        .edit-profile-btn {
+            background: linear-gradient(180deg, #d29922, #9e6a03); border: none; padding: 6px 10px;
+            border-radius: 6px; color: black; font-weight: bold; font-size: 10px; cursor: pointer;
+            box-shadow: 0 3px 0 #614000;
+        }
+
+        .xp-bar-container {
+            width: 100%; background: #21262d; border-radius: 6px; height: 8px; margin-top: 4px; overflow: hidden;
+        }
+        .xp-bar-fill { height: 100%; background: linear-gradient(90deg, #3fb950, #2ea043); width: 0%; transition: width 0.3s; }
+
+        .share-banner {
+            display: none;
+            background: linear-gradient(135deg, #d29922, #bb8009);
+            color: black; font-weight: bold; padding: 8px; border-radius: 10px;
+            max-width: 480px; margin: 0 auto 10px auto; font-size: 11px;
+            box-shadow: 0 4px 10px rgba(210,153,34,0.4);
+        }
+
+        .feature-panel {
+            background: linear-gradient(135deg, #161b22, #0d1117);
+            max-width: 480px; margin: 0 auto 10px auto;
+            padding: 10px; border-radius: 12px; border: 1px solid #30363d;
+            text-align: left; font-size: 11px;
+        }
+        .feature-title { font-weight: bold; color: #58a6ff; margin-bottom: 6px; font-size: 12px; }
+        .panel-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+
+        #elonStorePage, #pubgStorePage, #pubiking804Page, #realEstatePage, #rebirthPage, #cryptoPage, #garagePage, #profilePage, #ipoPage, #syndicatePage, #petsPage {
+            display: none;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .store-banner {
+            padding: 12px; border-radius: 14px; margin-bottom: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .elon-banner-bg { background: linear-gradient(135deg, #1f6feb, #111b27); color: #fff; }
+        .pubg-banner-bg { background: linear-gradient(135deg, #bb8009, #332302); color: #fff; }
+        .p804-banner-bg { background: linear-gradient(135deg, #8957e5, #211242); color: #fff; }
+        .realestate-banner-bg { background: linear-gradient(135deg, #238636, #0d3813); color: #fff; }
+        .rebirth-banner-bg { background: linear-gradient(135deg, #da3633, #4c0d0c); color: #fff; }
+        .crypto-banner-bg { background: linear-gradient(135deg, #f08c00, #5c3000); color: #fff; }
+        .garage-banner-bg { background: linear-gradient(135deg, #e03131, #5f0a0a); color: #fff; }
+        .profile-banner-bg { background: linear-gradient(135deg, #d29922, #4d3600); color: #fff; }
+        .ipo-banner-bg { background: linear-gradient(135deg, #0ea5e9, #032d4a); color: #fff; }
+        .syndicate-banner-bg { background: linear-gradient(135deg, #7c3aed, #2e1065); color: #fff; }
+        .pets-banner-bg { background: linear-gradient(135deg, #ec4899, #831843); color: #fff; }
+
+        .store-money-title { font-size: 11px; font-weight: bold; text-transform: uppercase; margin: 0; color: #8b949e; }
+        .store-money-val { font-size: 20px; font-weight: 900; margin: 2px 0; word-break: break-all; }
+
+        .store-share-btn {
+            background: #161b22; color: #58a6ff; border: 1px solid #30363d; padding: 7px;
+            border-radius: 8px; font-weight: bold; font-size: 10px; cursor: pointer;
+            margin-bottom: 10px; display: block; width: 100%;
+        }
+
+        .trading-live-bar {
+            background: #161b22; color: #238636; font-size: 10px; font-weight: bold;
+            padding: 6px; border-radius: 8px; border: 1px solid #30363d; margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .elon-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .elon-card {
+            background: linear-gradient(135deg, #161b22, #0d1117);
+            padding: 10px; border-radius: 12px;
+            border: 1px solid #30363d;
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative;
+        }
+        .elon-card-icon { font-size: 28px; margin-bottom: 2px; }
+        .elon-card-title { font-size: 11px; font-weight: bold; color: #fff; }
+        .elon-card-price { font-size: 12px; font-weight: bold; margin: 2px 0; }
+        .elon-card-change { font-size: 9px; font-weight: bold; margin-bottom: 4px; }
+        .elon-card-qty { font-size: 10px; color: #8b949e; margin-bottom: 6px; }
+        .elon-card-btns { display: flex; gap: 3px; }
+        .btn-ebuy { flex: 1; background: #238636; border: none; padding: 6px 2px; border-radius: 6px; font-weight: bold; font-size: 8.5px; cursor: pointer; color: #fff; }
+        .btn-esell { flex: 1; background: #da3633; border: none; padding: 6px 2px; border-radius: 6px; font-weight: bold; font-size: 8.5px; cursor: pointer; color: #fff; }
+        .btn-eshort { flex: 1; background: #d29922; border: none; padding: 6px 2px; border-radius: 6px; font-weight: bold; font-size: 8.5px; cursor: pointer; color: #000; }
+        .btn-eclose { flex: 1; background: #8b949e; border: none; padding: 6px 2px; border-radius: 6px; font-weight: bold; font-size: 8.5px; cursor: pointer; color: #fff; }
+
+        .price-up { color: #3fb950; }
+        .price-down { color: #f85149; }
+        .bot-btn, .feature-action-btn {
+            background: linear-gradient(180deg, #8957e5, #6f42c1);
+            border: none; padding: 10px; border-radius: 8px; color: white;
+            font-weight: bold; font-size: 11px; cursor: pointer; width: 100%; margin-bottom: 8px;
+            box-shadow: 0 4px 0 #4c2889;
+        }
+        .sm-btn { padding: 4px 8px; font-size: 10px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .wheel-modal {
+            background: #0d1117;
+            border: 2px solid #d29922;
+            border-radius: 20px;
+            padding: 20px;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: 0 0 30px rgba(210, 153, 34, 0.5);
+            position: relative;
+            text-align: center;
+        }
+        .wheel-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin: 15px auto;
+        }
+        #wheelCanvas {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #000;
+        }
+        .wheel-pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 24px solid #f85149;
+            z-index: 10;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+        }
+        .spin-modal-btn {
+            background: linear-gradient(180deg, #d29922, #9e6a03);
+            color: black; border: none; padding: 10px 24px; font-weight: 900;
+            font-size: 14px; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 0 #614000;
+            margin-top: 10px; width: 100%;
+        }
+        .close-modal-btn {
+            position: absolute; top: 10px; right: 15px; background: none;
+            border: none; color: #8b949e; font-size: 20px; cursor: pointer; font-weight: bold;
+        }
+        .blackjack-card-area {
+            display: flex; justify-content: space-around; margin: 15px 0; background: #161b22; padding: 12px; border-radius: 10px;
+        }
+
+        .vip-profile-card {
+            background: linear-gradient(145deg, #1c2128, #0d1117);
+            border: 2px solid #d29922;
+            border-radius: 16px;
+            padding: 20px 15px;
+            box-shadow: 0 0 20px rgba(210, 153, 34, 0.25);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .profile-img-preview {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            border: 3px solid #d29922;
+            margin: 0 auto 10px auto;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 45px;
+            background: #161b22;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            object-fit: cover;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: bold;
+            color: #d29922;
+            margin-bottom: 4px;
+        }
+        .form-input {
+            width: 100%;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            padding: 10px;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+        .form-input:focus {
+            border-color: #58a6ff;
+            outline: none;
+        }
+        .preset-avatars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .preset-btn {
+            font-size: 22px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 50%;
+            width: 38px; height: 38px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .preset-btn:hover { border-color: #d29922; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-tabs">
+        <button id="tabElon" class="nav-btn active" onclick="switchTab('elon')">🚀 Elon</button>
+        <button id="tabPubg" class="nav-btn" onclick="switchTab('pubg')">🔥 PUBG</button>
+        <button id="tabP804" class="nav-btn" onclick="switchTab('p804')">⚡ 804</button>
+        <button id="tabCrypto" class="nav-btn" onclick="switchTab('crypto')">📈 Crypto</button>
+        <button id="tabIPO" class="nav-btn" onclick="switchTab('ipo')">💼 IPO</button>
+        <button id="tabGarage" class="nav-btn" onclick="switchTab('garage')">🏎️ Garage</button>
+        <button id="tabRealEstate" class="nav-btn" onclick="switchTab('realestate')">🏢 Estate</button>
+        <button id="tabSyndicate" class="nav-btn" onclick="switchTab('syndicate')">🏛️ Syndicate</button>
+        <button id="tabPets" class="nav-btn" onclick="switchTab('pets')">🐾 Pets</button>
+        <button id="tabRebirth" class="nav-btn" onclick="switchTab('rebirth')">💎 Prestige</button>
+        <button id="tabProfile" class="nav-btn" style="background: linear-gradient(180deg, #d29922, #805b00);" onclick="switchTab('profile')">👑 VIP</button>
+    </div>
+
+    <div class="top-bar">
+        <span id="gameTitle" style="font-weight: bold; color: #58a6ff;">👑 Tycoon Empire 804 Pro Max</span>
+        <button class="audio-btn" id="audioToggle" onclick="toggleAudio()">Sound: ON 🔊</button>
+    </div>
+
+    <div class="news-ticker" id="newsTickerBar">
+        📰 BREAKING NEWS: Market surging! Syndicate wars and legendary pets unlocked!
+    </div>
+
+    <div id="shareBanner" class="share-banner">
+        <span id="shareBannerText"></span>
+        <button style="background:black; color:white; border:none; padding:4px 8px; border-radius:6px; margin-left:8px; font-weight:bold; cursor:pointer;" onclick="downloadGameFile()">📥 Download Game File</button>
+    </div>
+
+    <div class="profile-card" onclick="switchTab('profile')">
+        <div class="profile-left">
+            <div class="avatar-display" id="pAvatar">👑</div>
+            <div class="profile-info">
+                <strong id="pName" style="color: #3fb950;">Chef Master</strong> <span id="pUserTag" style="color:#8b949e; font-size:10px;">(@chef804)</span>
+                <div style="font-size: 10px; color: #8b949e;">Lvl <span id="pLevel">1</span> | Rank: <span id="pRank">Tycoon Investor</span></div>
+                <div class="xp-bar-container"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+            </div>
+        </div>
+        <div>
+            <button class="edit-profile-btn">👑 VIP Dashboard</button>
+        </div>
+    </div>
+
+    <div class="feature-panel">
+        <div class="feature-title">🏛️ Central Bank & VIP Casino Hub</div>
+        <div class="panel-row">
+            <span>Bank Loan Owed: <b id="loanAmountText" style="color:#f85149;">$0</b></span>
+            <div>
+                <button class="sm-btn" style="background:#1f6feb; color:white;" onclick="takeBankLoan()">Take $50M Loan</button>
+                <button class="sm-btn" style="background:#238636; color:white;" onclick="payBankLoan()">Pay Back</button>
+            </div>
+        </div>
+        <div class="panel-row">
+            <span>🎰 VIP Wheel & Cards:</span>
+            <div>
+                <button class="sm-btn" id="casinoWheelBtn" style="background:#d29922; color:black;" onclick="openCasinoModal()">Wheel ($100k)</button>
+                <button class="sm-btn" id="blackjackModalBtn" style="background:#8957e5; color:white;" onclick="openBlackjackModal()">🃏 Blackjack</button>
+            </div>
+        </div>
+        <div class="panel-row" style="margin-bottom:0;">
+            <span>🎁 Daily Bonus Reward:</span>
+            <button class="sm-btn" id="dailyBonusBtn" style="background:#238636; color:white;" onclick="claimDailyBonus()">Claim $10M Bonus</button>
+        </div>
+    </div>
+
+    <!-- VIP PROFILE PAGE -->
+    <div id="profilePage">
+        <div class="store-banner profile-banner-bg">
+            <div class="store-money-title">VIP Empire Tycoon Pass</div>
+            <div class="store-money-val" id="profileCashDisplay">$0</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;" id="profileRankBadge">Status: VIP Master Investor</div>
+        </div>
+
+        <div class="vip-profile-card">
+            <div id="profileAvatarBig" class="profile-img-preview">👑</div>
+            <h2 id="profileFullNameDisplay" style="margin: 0; color: #f1e05a; font-size: 18px;">Chef Master</h2>
+            <p id="profileUsernameDisplay" style="margin: 2px 0 15px 0; color: #8b949e; font-size: 12px;">@chef804</p>
+
+            <div class="form-group">
+                <label>👤 FULL NAME:</label>
+                <input type="text" id="inputFullName" class="form-input" placeholder="Apna Full Name Likhen...">
+            </div>
+
+            <div class="form-group">
+                <label>🏷️ USERNAME:</label>
+                <input type="text" id="inputUsername" class="form-input" placeholder="Apna Username Likhen (@kisi_bhi)...">
+            </div>
+
+            <div class="form-group">
+                <label>🖼️ PROFILE PICTURE / AVATAR:</label>
+                <input type="file" id="inputAvatarFile" accept="image/*" class="form-input" onchange="handleImageUpload(event)">
+                <div style="font-size: 9px; color:#8b949e; margin-top: 4px;">Ya neechay se instant VIP Preset chunain:</div>
+                <div class="preset-avatars">
+                    <button class="preset-btn" onclick="setPresetAvatar('👑')">👑</button>
+                    <button class="preset-btn" onclick="setPresetAvatar('🦁')">🦁</button>
+                    <button class="preset-btn" onclick="setPresetAvatar('🥷')">🥷</button>
+                    <button class="preset-btn" onclick="setPresetAvatar('🏎️')">🏎️</button>
+                    <button class="preset-btn" onclick="setPresetAvatar('💎')">💎</button>
+                </div>
+            </div>
+
+            <button class="feature-action-btn" style="background: linear-gradient(180deg, #238636, #115822); margin-top: 10px;" onclick="saveVIPProfile()">💾 SAVE VIP PROFILE CHANGES</button>
+        </div>
+
+        <div class="feature-panel">
+            <div class="feature-title">📊 Lifetime Career Statistics</div>
+            <div class="panel-row">
+                <span>Player Level:</span>
+                <b id="statLevel" style="color:#58a6ff;">1</b>
+            </div>
+            <div class="panel-row">
+                <span>Prestige Level:</span>
+                <b id="statPrestige" style="color:#da3633;">0</b>
+            </div>
+            <div class="panel-row" style="margin-bottom:0;">
+                <span>Total Empire Net Worth:</span>
+                <b id="statNetWorth" style="color:#3fb950;">$0</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- ELON MUSK'S STORE PAGE -->
+    <div id="elonStorePage" style="display: block;">
+        <button class="store-share-btn" onclick="generateElonShareLink()">🔗 SHARE ELON MUSK'S STORE RECORD</button>
+
+        <div class="store-banner elon-banner-bg">
+            <div class="store-money-title">Elon Musk's Vault & Cash Budget</div>
+            <div class="store-money-val" id="elonBudgetVal">$230,000,000,000</div>
+            <div style="font-size: 11px; font-weight:bold;" id="badgeTitle">Badge: 💎 Billionaire Investor</div>
+        </div>
+
+        <button id="botBtn" class="bot-btn" onclick="buyAutoBot()">🤖 Buy Auto-Trading AI Bot ($1 Trillion)</button>
+        <button class="feature-action-btn" style="background: linear-gradient(180deg, #238636, #115822);" onclick="buyElonInsurance()">🛡️ Buy Portfolio Insurance ($50B) [Active Risk Shield]</button>
+        <button class="feature-action-btn" style="background: linear-gradient(180deg, #d29922, #805b00);" onclick="hireEliteGuards()">💂 Hire Elite Security Bodyguards ($100B) [+50% Defense]</button>
+        <button class="feature-action-btn" style="background: linear-gradient(180deg, #1d4ed8, #1e40af);" onclick="launchSpaceMission()">🚀 Launch Space Exploration Mission ($10B)</button>
+
+        <div class="trading-live-bar">
+            <span>🔴 LIVE STOCK MARKET TRADING</span>
+            <span id="marketTrendText" style="color:#3fb950;">● Trend: Stable</span>
+        </div>
+
+        <div class="elon-grid" id="elonProductGrid"></div>
+    </div>
+
+    <!-- PUBG MOBILE STORE PAGE -->
+    <div id="pubgStorePage">
+        <button class="store-share-btn" style="color:#d29922; border-color:#d29922;" onclick="generatePubgShareLink()">🔥 SHARE PUBG MOBILE STORE RECORD</button>
+
+        <div class="store-banner pubg-banner-bg">
+            <div class="store-money-title">PUBG Mobile Vault Inventory Net Worth</div>
+            <div class="store-money-val" id="pubgBudgetVal">$50,000,000</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;" id="pubgBadgeTitle">Badge: 👑 Conqueror Lord</div>
+        </div>
+
+        <button id="pubgCrateBtn" class="feature-action-btn" style="background: linear-gradient(180deg, #bb8009, #895904);" onclick="spinPubgCrate()">🎁 Spin PUBG Mega UC Crate ($5,000)</button>
+        <button class="feature-action-btn" style="background: linear-gradient(180deg, #b91c1c, #991b1b);" onclick="startClanWar()">⚔️ Enter Clan Battle War Chest ($10,000)</button>
+
+        <div class="trading-live-bar" style="border-color:#d29922; color:#d29922;">
+            <span>🔥 PUBG MOBILE UC & MYTHIC MARKET</span>
+            <span style="color:#d29922;">● Clan Multiplier: 1.5x</span>
+        </div>
+
+        <div class="elon-grid" id="pubgProductGrid"></div>
+    </div>
+
+    <!-- PUBIKING804 STORE PAGE -->
+    <div id="pubiking804Page">
+        <button class="store-share-btn" style="color:#8957e5; border-color:#8957e5;" onclick="generateP804ShareLink()">⚡ SHARE PUBIKING804 RECORD</button>
+
+        <div class="store-banner p804-banner-bg">
+            <div class="store-money-title">Pubiking804 Empire Inventory Worth</div>
+            <div class="store-money-val" id="p804BudgetVal">$804,000,000</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;" id="p804BadgeTitle">Badge: ⚡ 804 Supreme King</div>
+        </div>
+
+        <button class="feature-action-btn" style="background: linear-gradient(180deg, #8957e5, #4c2889);" onclick="stakeP804Vault()">💎 Stake 804 Mega Vault (+10% Daily Payout)</button>
+        <button id="p804SyndicateBtn" class="feature-action-btn" style="background: linear-gradient(180deg, #6d28d9, #4c1d95);" onclick="buy804SyndicatePass()">👑 Activate 804 Global Royalty Syndicate ($50M)</button>
+
+        <div class="trading-live-bar" style="border-color:#8957e5; color:#8957e5;">
+            <span>⚡ PUBIKING804 EXCLUSIVE AUCTIONS</span>
+            <span style="color:#8957e5;">● VIP Staking Secured</span>
+        </div>
+
+        <div class="elon-grid" id="p804ProductGrid"></div>
+    </div>
+
+    <!-- CRYPTO & STOCKS TRADING PAGE -->
+    <div id="cryptoPage">
+        <div class="store-banner crypto-banner-bg">
+            <div class="store-money-title">Crypto & Stocks Portfolio Value</div>
+            <div class="store-money-val" id="cryptoPortfolioVal">$0</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;">High Volatility Investment Exchange</div>
+        </div>
+        <button class="feature-action-btn" style="background: linear-gradient(180deg, #f08c00, #b25f00);" onclick="overclockRigs()">⚡ Overclock Mining Rigs ($2B) [+100% Crypto Yield]</button>
+        <div class="elon-grid" id="cryptoProductGrid"></div>
+    </div>
+
+    <!-- IPO MARKET PAGE -->
+    <div id="ipoPage">
+        <div class="store-banner ipo-banner-bg">
+            <div class="store-money-title">Global Startup IPO Launchpad</div>
+            <div class="store-money-val" id="ipoPortfolioVal">$0</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;">Invest in Private Unicorn Startups Before Public Listing</div>
+        </div>
+        <div class="elon-grid" id="ipoProductGrid"></div>
+    </div>
+
+    <!-- VIP SUPERCARS GARAGE PAGE -->
+    <div id="garagePage">
+        <div class="store-banner garage-banner-bg">
+            <div class="store-money-title">VIP Supercars Fleet Status</div>
+            <div class="store-money-val" id="garageNetVal">$0</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;" id="garageBoostVal">Speed Multiplier: 1.0x Passive Income</div>
+        </div>
+        <div class="elon-grid" id="garageProductGrid"></div>
+    </div>
+
+    <!-- REAL ESTATE PAGE -->
+    <div id="realEstatePage">
+        <div class="store-banner realestate-banner-bg">
+            <div class="store-money-title">Passive Income Empire</div>
+            <div class="store-money-val" id="passiveRateVal">+$0 / sec</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;">Automatic Cash Revenue Engine</div>
+        </div>
+        <div class="elon-grid" id="realEstateGrid"></div>
+    </div>
+
+    <!-- NEW FEATURE: SYNDICATE WARFARE & CARTELS -->
+    <div id="syndicatePage">
+        <div class="store-banner syndicate-banner-bg">
+            <div class="store-money-title">Global Crime & Corporate Syndicates</div>
+            <div class="store-money-val" id="syndicatePowerVal">Influence: 0 Points</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;">Conquer Territories & Collect Daily Syndicate Tributes</div>
+        </div>
+        <button class="feature-action-btn" style="background: linear-gradient(180deg, #7c3aed, #4c1d95);" onclick="launchSyndicateRaid()">⚔️ Hostile Corporate Takeover ($500M)</button>
+        <div class="elon-grid" id="syndicateGrid"></div>
+    </div>
+
+    <!-- NEW FEATURE: MYTHIC PETS & COMPANIONS -->
+    <div id="petsPage">
+        <div class="store-banner pets-banner-bg">
+            <div class="store-money-title">Mythic Tycoon Pets & Guardians</div>
+            <div class="store-money-val" id="petsVal">$0 Upkeep</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;">Exotic Pets Boost Passive Revenue & Crit Multipliers</div>
+        </div>
+        <button class="feature-action-btn" style="background: linear-gradient(180deg, #ec4899, #be185d);" onclick="adoptMysteryPet()">🐾 Adopt Mystery Exotic Pet ($50M)</button>
+        <div class="elon-grid" id="petsGrid"></div>
+    </div>
+
+    <!-- PRESTIGE PAGE -->
+    <div id="rebirthPage">
+        <div class="store-banner rebirth-banner-bg">
+            <div class="store-money-title">Prestige Multiplier</div>
+            <div class="store-money-val" id="prestigeLevelVal">Level 0</div>
+            <div style="font-size: 11px; font-weight:bold; color:#fff;" id="prestigeBonusVal">Income Boost: +0%</div>
+        </div>
+        <button class="feature-action-btn" style="background: linear-gradient(180deg, #da3633, #8e1b19); padding: 15px;" onclick="triggerPrestige()">💎 REBIRTH EMPIRE ($100 Billion Requirement)<br><span style="font-size:9px; font-weight:normal;">Reset cash/items to get +25% Permanent Global Earnings!</span></button>
+    </div>
+
+    <!-- VIP CASINO WHEEL POPUP MODAL -->
+    <div id="wheelModal" class="modal-overlay">
+        <div class="wheel-modal">
+            <button class="close-modal-btn" onclick="closeCasinoModal()">✕</button>
+            <h3 style="color:#d29922; margin:0 0 5px 0;">🎰 VIP CASINO WHEEL</h3>
+            <p style="font-size:11px; color:#8b949e; margin-bottom:10px;">Spin & Win Big Multipliers!</p>
+
+            <div class="wheel-container">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheelCanvas" width="260" height="260"></canvas>
+            </div>
+
+            <button id="modalSpinBtn" class="spin-modal-btn" onclick="executeWheelSpin()">SPIN NOW ($100,000)</button>
+        </div>
+    </div>
+
+    <!-- BLACKJACK CASINO MODAL -->
+    <div id="blackjackModal" class="modal-overlay">
+        <div class="wheel-modal" style="border-color: #8957e5; box-shadow: 0 0 30px rgba(137, 87, 229, 0.5);">
+            <button class="close-modal-btn" onclick="closeBlackjackModal()">✕</button>
+            <h3 style="color:#8957e5; margin:0 0 5px 0;">🃏 HIGH-ROLLERS BLACKJACK</h3>
+            <p style="font-size:11px; color:#8b949e; margin-bottom:5px;">Dealer vs You! Closest to 21 Wins!</p>
+
+            <div class="blackjack-card-area">
+                <div>
+                    <div style="font-size:11px; color:#8b949e;">Dealer Score</div>
+                    <div style="font-size:22px; font-weight:bold; color:#f85149;" id="dealerScoreVal">?</div>
+                </div>
+                <div style="font-size:22px; font-weight:bold; align-self:center;">VS</div>
+                <div>
+                    <div style="font-size:11px; color:#8b949e;">Your Score</div>
+                    <div style="font-size:22px; font-weight:bold; color:#3fb950;" id="playerScoreVal">0</div>
+                </div>
+            </div>
+
+            <button class="spin-modal-btn" style="background: linear-gradient(180deg, #8957e5, #4c2889); color:white;" onclick="playBlackjackRound()">BET $500,000 & DEAL CARDS</button>
+        </div>
+    </div>
+
+    <script>
+        let activeTab = 'elon'; 
+        let audioMuted = false;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleAudio() {
+            audioMuted = !audioMuted;
+            document.getElementById("audioToggle").innerText = audioMuted ? "Sound: OFF 🔇" : "Sound: ON 🔊";
+            if (!audioMuted) playTone(800, "sine", 0.1);
+        }
+
+        function playTone(freq, type, duration) {
+            if (audioMuted) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type; osc.frequency.value = freq;
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start();
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e){}
+        }
+
+        function playBuySound() {
+            if (audioMuted) return;
+            try {
+                initAudio();
+                let now = audioCtx.currentTime;
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.08);
+                osc.frequency.setValueAtTime(783.99, now + 0.16);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } catch(e){}
+        }
+
+        function playSellSound() {
+            if (audioMuted) return;
+            try {
+                initAudio();
+                let now = audioCtx.currentTime;
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(783.99, now);
+                osc.frequency.setValueAtTime(523.25, now + 0.1);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            } catch(e){}
+        }
+
+        function playShortSound() {
+            if (audioMuted) return;
+            try {
+                initAudio();
+                let now = audioCtx.currentTime;
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(900, now + 0.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            } catch(e){}
+        }
+
+        function playCashRegisterSound() {
+            if (audioMuted) return;
+            try {
+                initAudio();
+                let now = audioCtx.currentTime;
+                [987.77, 1318.51, 1567.98].forEach((f, i) => {
+                    let osc = audioCtx.createOscillator();
+                    let gain = audioCtx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.value = f;
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    gain.gain.setValueAtTime(0.1, now + i * 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.2);
+                    osc.start(now + i * 0.05);
+                    osc.stop(now + i * 0.05 + 0.2);
+                });
+            } catch(e){}
+        }
+
+        function playWinFanfare() {
+            if (audioMuted) return;
+            try {
+                initAudio();
+                let now = audioCtx.currentTime;
+                let notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    let osc = audioCtx.createOscillator();
+                    let gain = audioCtx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.value = freq;
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    gain.gain.setValueAtTime(0.15, now + idx * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.3);
+                    osc.start(now + idx * 0.1);
+                    osc.stop(now + idx * 0.1 + 0.3);
+                });
+            } catch(e){}
+        }
+
+        function playLoseSound() {
+            if (audioMuted) return;
+            try {
+                initAudio();
+                let now = audioCtx.currentTime;
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.exponentialRampToValueAtTime(120, now + 0.35);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            } catch(e){}
+        }
+
+        function playRocketSound() {
+            if (audioMuted) return;
+            try {
+                initAudio();
+                let now = audioCtx.currentTime;
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.exponentialRampToValueAtTime(1200, now + 0.6);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+                osc.start(now);
+                osc.stop(now + 0.65);
+            } catch(e){}
+        }
+
+        function switchTab(tab) {
+            playTone(600, "sine", 0.05);
+            activeTab = tab;
+            document.getElementById("elonStorePage").style.display = tab === 'elon' ? "block" : "none";
+            document.getElementById("pubgStorePage").style.display = tab === 'pubg' ? "block" : "none";
+            document.getElementById("pubiking804Page").style.display = tab === 'p804' ? "block" : "none";
+            document.getElementById("cryptoPage").style.display = tab === 'crypto' ? "block" : "none";
+            document.getElementById("ipoPage").style.display = tab === 'ipo' ? "block" : "none";
+            document.getElementById("garagePage").style.display = tab === 'garage' ? "block" : "none";
+            document.getElementById("realEstatePage").style.display = tab === 'realestate' ? "block" : "none";
+            document.getElementById("syndicatePage").style.display = tab === 'syndicate' ? "block" : "none";
+            document.getElementById("petsPage").style.display = tab === 'pets' ? "block" : "none";
+            document.getElementById("rebirthPage").style.display = tab === 'rebirth' ? "block" : "none";
+            document.getElementById("profilePage").style.display = tab === 'profile' ? "block" : "none";
+
+            document.getElementById("tabElon").classList.toggle("active", tab === 'elon');
+            document.getElementById("tabPubg").classList.toggle("active", tab === 'pubg');
+            document.getElementById("tabP804").classList.toggle("active", tab === 'p804');
+            document.getElementById("tabCrypto").classList.toggle("active", tab === 'crypto');
+            document.getElementById("tabIPO").classList.toggle("active", tab === 'ipo');
+            document.getElementById("tabGarage").classList.toggle("active", tab === 'garage');
+            document.getElementById("tabRealEstate").classList.toggle("active", tab === 'realestate');
+            document.getElementById("tabSyndicate").classList.toggle("active", tab === 'syndicate');
+            document.getElementById("tabPets").classList.toggle("active", tab === 'pets');
+            document.getElementById("tabRebirth").classList.toggle("active", tab === 'rebirth');
+            document.getElementById("tabProfile").classList.toggle("active", tab === 'profile');
+
+            if (tab === 'elon') renderElonStore();
+            if (tab === 'pubg') renderPubgStore();
+            if (tab === 'p804') renderP804Store();
+            if (tab === 'crypto') renderCryptoStore();
+            if (tab === 'ipo') renderIpoStore();
+            if (tab === 'garage') renderGarageStore();
+            if (tab === 'realestate') renderRealEstateStore();
+            if (tab === 'syndicate') renderSyndicateStore();
+            if (tab === 'pets') renderPetsStore();
+            if (tab === 'rebirth') renderPrestigeUI();
+            if (tab === 'profile') renderProfilePageUI();
+        }
+
+        let coins = parseInt(localStorage.getItem("tycoon_coins")) || 100000000; 
+        let bankLoan = parseInt(localStorage.getItem("tycoon_bank_loan")) || 0;
+        let autoBotHired = localStorage.getItem("tycoon_bot_active") === "true";
+        let elonInsuranceActive = localStorage.getItem("tycoon_elon_ins") === "true";
+        let eliteGuardsActive = localStorage.getItem("tycoon_elite_guards") === "true";
+        let cryptoOverclocked = localStorage.getItem("tycoon_crypto_overclock") === "true";
+        let p804SyndicateActive = localStorage.getItem("tycoon_p804_syndicate") === "true";
+        let prestigeLevel = parseInt(localStorage.getItem("tycoon_prestige_level")) || 0;
+        let casinoCooldown = parseInt(localStorage.getItem("tycoon_casino_cd_v2")) || 0;
+        let lastDailyClaim = parseInt(localStorage.getItem("tycoon_daily_bonus")) || 0;
+
+        let playerLevel = parseInt(localStorage.getItem("tycoon_p_lvl")) || 1;
+        let playerXP = parseInt(localStorage.getItem("tycoon_p_xp")) || 0;
+
+        function addXP(amount) {
+            playerXP += amount;
+            let xpNeeded = playerLevel * 500;
+            if (playerXP >= xpNeeded) {
+                playerXP -= xpNeeded;
+                playerLevel++;
+                let reward = playerLevel * 5000000;
+                coins += reward;
+                playWinFanfare();
+                alert(`🎊 LEVEL UP! You reached Level ${playerLevel}!\nReward: +$${reward.toLocaleString()} Bonus Cash!`);
+            }
+            localStorage.setItem("tycoon_p_lvl", playerLevel);
+            localStorage.setItem("tycoon_p_xp", playerXP);
+            updateProfileUI();
+        }
+
+        let elonNetWorth = 230000000000;
+        let pubgNetWorth = 50000000;
+        let p804NetWorth = 80400000;
+        let pubgCrateCooldown = parseInt(localStorage.getItem("tycoon_pubg_crate_cd")) || 0;
+
+        let playerName = localStorage.getItem("tycoon_player_fullname") || "Chef Master";
+        let playerUsername = localStorage.getItem("tycoon_player_username") || "@chef804";
+        let playerAvatarData = localStorage.getItem("tycoon_player_avatar") || "👑";
+
+        let newsHeadlines = [
+            "📰 BREAKING NEWS: Elon Musk tweets about AI technology! Tech stocks surging!",
+            "📰 REAL ESTATE BOOM: Property prices skyrocket across major cities!",
+            "📰 CRYPTO MARKET: Bitcoin hits massive green momentum!",
+            "📰 IPO MARKET: New unicorn startups open public trading!",
+            "📰 SYNDICATE WARS: Corporate cartels clash for global dominance!"
+        ];
+
+        let elonProducts = JSON.parse(localStorage.getItem("tycoon_elon_inv7")) || [
+            { id: "mac", name: "Big Mac", icon: "🍔", price: 5, basePrice: 5, qty: 0, change: 0, buyPrice: 5 },
+            { id: "airpods", name: "AirPods Pro", icon: "🎧", price: 199, basePrice: 199, qty: 0, change: 0, buyPrice: 199 },
+            { id: "phone", name: "Smartphone", icon: "📱", price: 1000, basePrice: 1000, qty: 0, change: 0, buyPrice: 1000 },
+            { id: "crypto", name: "Crypto Rig", icon: "⛏️", price: 15000, basePrice: 15000, qty: 0, change: 0, buyPrice: 15000 },
+            { id: "cybertruck", name: "Cybertruck", icon: "🚗", price: 60000, basePrice: 60000, qty: 0, change: 0, buyPrice: 60000 },
+            { id: "solar", name: "Solar Power", icon: "☀️", price: 250000, basePrice: 250000, qty: 0, change: 0, buyPrice: 250000 },
+            { id: "yacht", name: "Luxury Yacht", icon: "🛥️", price: 7500000, basePrice: 7500000, qty: 0, change: 0, buyPrice: 7500000 },
+            { id: "falcon", name: "Falcon Rocket", icon: "🚀", price: 67000000, basePrice: 67000000, qty: 0, change: 0, buyPrice: 67000000 },
+            { id: "twitter", name: "X (Twitter)", icon: "🐦", price: 44000000000, basePrice: 44000000000, qty: 0, change: 0, buyPrice: 44000000000 },
+            { id: "marscity", name: "Mars Colony", icon: "🔴", price: 50000000000, basePrice: 50000000000, qty: 0, change: 0, buyPrice: 50000000000 }
+        ];
+
+        let pubgProducts = JSON.parse(localStorage.getItem("tycoon_pubg_inv2")) || [
+            { id: "m4glacier", name: "M416 Glacier Max", icon: "🔫", price: 500, basePrice: 500, qty: 0, change: 0, buyPrice: 500 },
+            { id: "xsuit", name: "Fiend X-Suit 7★", icon: "🥋", price: 2500, basePrice: 2500, qty: 0, change: 0, buyPrice: 2500 },
+            { id: "bugatti", name: "Bugatti Supercar", icon: "🏎️", price: 8000, basePrice: 8000, qty: 0, change: 0, buyPrice: 8000 },
+            { id: "mummy", name: "White Mummy Suit", icon: "🧟", price: 1200, basePrice: 1200, qty: 0, change: 0, buyPrice: 1200 },
+            { id: "ucpack", name: "60,000 UC Crate", icon: "💎", price: 1000, basePrice: 1000, qty: 0, change: 0, buyPrice: 1000 },
+            { id: "foolm4", name: "The Fool M416", icon: "🃏", price: 3000, basePrice: 3000, qty: 0, change: 0, buyPrice: 3000 },
+            { id: "airdrop", name: "Mythic Drop Crate", icon: "📦", price: 15000, basePrice: 15000, qty: 0, change: 0, buyPrice: 15000 },
+            { id: "title", name: "Conqueror Title", icon: "👑", price: 50000, basePrice: 50000, qty: 0, change: 0, buyPrice: 50000 }
+        ];
+
+        let p804Products = JSON.parse(localStorage.getItem("tycoon_p804_inv2")) || [
+            { id: "p804helm", name: "Pubiking Golden Helmet", icon: "🪖", price: 804, basePrice: 804, qty: 0, change: 0, buyPrice: 804 },
+            { id: "p804uc", name: "804 Special UC Crate", icon: "🎁", price: 8040, basePrice: 8040, qty: 0, change: 0, buyPrice: 8040 },
+            { id: "p804yt", name: "VIP Channel Rights", icon: "📺", price: 80400, basePrice: 80400, qty: 0, change: 0, buyPrice: 80400 },
+            { id: "p804title", name: "Mythic Title 804", icon: "⭐", price: 180400, basePrice: 180400, qty: 0, change: 0, buyPrice: 180400 },
+            { id: "p804car", name: "Bugatti Gold 804", icon: "🏎️", price: 804000, basePrice: 804000, qty: 0, change: 0, buyPrice: 804000 },
+            { id: "p804prime", name: "Prime 804 Pass", icon: "💳", price: 2804000, basePrice: 2804000, qty: 0, change: 0, buyPrice: 2804000 },
+            { id: "p804castle", name: "Custom Clan Castle", icon: "🏰", price: 8040000, basePrice: 8040000, qty: 0, change: 0, buyPrice: 8040000 },
+            { id: "p804garage", name: "Supercar Garage 804", icon: "🏛️", price: 80400000, basePrice: 80400000, qty: 0, change: 0, buyPrice: 80400000 }
+        ];
+
+        let cryptoProducts = JSON.parse(localStorage.getItem("tycoon_crypto_inv")) || [
+            { id: "btc", name: "Bitcoin (BTC)", icon: "🪙", price: 65000, basePrice: 65000, qty: 0, change: 0, buyPrice: 65000 },
+            { id: "eth", name: "Ethereum (ETH)", icon: "💎", price: 3500, basePrice: 3500, qty: 0, change: 0, buyPrice: 3500 },
+            { id: "sol", name: "Solana (SOL)", icon: "⚡", price: 180, basePrice: 180, qty: 0, change: 0, buyPrice: 180 },
+            { id: "doge", name: "Dogecoin (DOGE)", icon: "🐕", price: 1, basePrice: 1, qty: 0, change: 0, buyPrice: 1 },
+            { id: "nvda", name: "Nvidia Stock", icon: "🟢", price: 1200, basePrice: 1200, qty: 0, change: 0, buyPrice: 1200 },
+            { id: "tsla", name: "Tesla Stock", icon: "🚘", price: 250, basePrice: 250, qty: 0, change: 0, buyPrice: 250 }
+        ];
+
+        let ipoProducts = JSON.parse(localStorage.getItem("tycoon_ipo_inv")) || [
+            { id: "neuralink", name: "Neuralink BioTech IPO", icon: "🧠", price: 5000000, basePrice: 5000000, qty: 0, change: 0, buyPrice: 5000000 },
+            { id: "openai", name: "OpenAGI Systems IPO", icon: "🤖", price: 15000000, basePrice: 15000000, qty: 0, change: 0, buyPrice: 15000000 },
+            { id: "quantum", name: "Quantum Core IPO", icon: "⚛️", price: 50000000, basePrice: 50000000, qty: 0, change: 0, buyPrice: 50000000 },
+            { id: "hyperloop", name: "Hyperloop Grid IPO", icon: "🚄", price: 200000000, basePrice: 200000000, qty: 0, change: 0, buyPrice: 200000000 }
+        ];
+
+        let garageProducts = JSON.parse(localStorage.getItem("tycoon_garage_inv_v4")) || [
+            { id: "hilux4x4", name: "Toyota Hilux 4x4", icon: "🚙", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80", price: 150000, basePrice: 150000, qty: 0, boost: 0.03 },
+            { id: "fordraptor", name: "Ford F-150 Raptor", icon: "🛻", img: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=400&q=80", price: 220000, basePrice: 220000, qty: 0, boost: 0.04 },
+            { id: "lambo", name: "Lambo Sterrato", icon: "🏎️", img: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=400&q=80", price: 300000, basePrice: 300000, qty: 0, boost: 0.05 },
+            { id: "rolls", name: "Rolls-Royce Phantom", icon: "🚘", img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=400&q=80", price: 500000, basePrice: 500000, qty: 0, boost: 0.08 },
+            { id: "ferrari", name: "Ferrari LaFerrari", icon: "🏎️", img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=400&q=80", price: 2000000, basePrice: 2000000, qty: 0, boost: 0.10 },
+            { id: "bugattichiron", name: "Bugatti Chiron", icon: "🏎️", img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=400&q=80", price: 3500000, basePrice: 3500000, qty: 0, boost: 0.15 },
+            { id: "lamborevuelto", name: "Lambo Revuelto V12", icon: "🏎️", img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=400&q=80", price: 4200000, basePrice: 4200000, qty: 0, boost: 0.20 },
+            { id: "koenigsegg", name: "Koenigsegg Jesko", icon: "🏁", img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=400&q=80", price: 5000000, basePrice: 5000000, qty: 0, boost: 0.25 }
+        ];
+
+        let realEstateList = JSON.parse(localStorage.getItem("tycoon_realestate_v2")) || [
+            { id: "coffee", name: "Coffee Shop Chain", icon: "☕", price: 250000, basePrice: 250000, income: 1200, qty: 0 },
+            { id: "hotel", name: "5-Star Luxury Hotel", icon: "🏨", price: 5000000, basePrice: 5000000, income: 28000, qty: 0 },
+            { id: "skyscraper", name: "Downtown Skyscraper", icon: "🏙️", price: 120000000, basePrice: 120000000, income: 750000, qty: 0 },
+            { id: "cryptomine", name: "AI Mining Farm", icon: "⚡", price: 1500000000, basePrice: 1500000000, income: 12000000, qty: 0 },
+            { id: "oilrig", name: "Offshore Oil Rig", icon: "🛢️", price: 10000000000, basePrice: 10000000000, income: 95000000, qty: 0 },
+            { id: "spacestation", name: "Orbital Space Station", icon: "🛰️", price: 50000000000, basePrice: 50000000000, income: 500000000, qty: 0 }
+        ];
+
+        let syndicateList = JSON.parse(localStorage.getItem("tycoon_syndicate_v1")) || [
+            { id: "ports", name: "Global Shipping Port", icon: "⚓", price: 1000000000, tribute: 45000000, qty: 0 },
+            { id: "media", name: "Global News Network", icon: "📡", price: 10000000000, tribute: 480000000, qty: 0 },
+            { id: "bank", name: "Swiss Private Bank", icon: "🏦", price: 75000000000, tribute: 3500000000, qty: 0 },
+            { id: "cartelhq", name: "Supreme Syndicate HQ", icon: "🌐", price: 500000000000, tribute: 22000000000, qty: 0 }
+        ];
+
+        let petsList = JSON.parse(localStorage.getItem("tycoon_pets_v1")) || [
+            { id: "cyberdog", name: "Cyber K-9 Guard", icon: "🐕", price: 50000000, mult: 0.05, qty: 0 },
+            { id: "goldfalcon", name: "Golden Falcon", icon: "🦅", price: 250000000, mult: 0.12, qty: 0 },
+            { id: "meowlion", name: "Royal Panther", icon: "🐆", price: 1500000000, mult: 0.30, qty: 0 },
+            { id: "dragon", name: "Mythic Hologram Dragon", icon: "🐉", price: 10000000000, mult: 0.75, qty: 0 }
+        ];
+
+        function renderProfileAvatar(targetElementId) {
+            let el = document.getElementById(targetElementId);
+            if (!el) return;
+            if (playerAvatarData.startsWith("data:image")) {
+                el.innerHTML = `<img src="${playerAvatarData}" style="width:100%; height:100%; object-fit:cover;" />`;
+            } else {
+                el.innerText = playerAvatarData;
+            }
+        }
+
+        function renderProfilePageUI() {
+            document.getElementById("inputFullName").value = playerName;
+            document.getElementById("inputUsername").value = playerUsername;
+            document.getElementById("profileFullNameDisplay").innerText = playerName;
+            document.getElementById("profileUsernameDisplay").innerText = playerUsername;
+            document.getElementById("profileCashDisplay").innerText = "$" + coins.toLocaleString();
+            
+            document.getElementById("statLevel").innerText = playerLevel;
+            document.getElementById("statPrestige").innerText = "Lvl " + prestigeLevel;
+            document.getElementById("statNetWorth").innerText = "$" + calculateTotalNetWorth().toLocaleString();
+
+            renderProfileAvatar("profileAvatarBig");
+        }
+
+        function calculateTotalNetWorth() {
+            let total = coins;
+            elonProducts.forEach(i => total += i.price * i.qty);
+            pubgProducts.forEach(i => total += i.price * i.qty);
+            p804Products.forEach(i => total += i.price * i.qty);
+            cryptoProducts.forEach(i => total += i.price * i.qty);
+            ipoProducts.forEach(i => total += i.price * i.qty);
+            garageProducts.forEach(i => total += i.price * i.qty);
+            realEstateList.forEach(i => total += i.price * i.qty);
+            syndicateList.forEach(i => total += i.price * i.qty);
+            petsList.forEach(i => total += i.price * i.qty);
+            return total;
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    playerAvatarData = e.target.result;
+                    renderProfileAvatar("profileAvatarBig");
+                    playTone(850, "sine", 0.15);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function setPresetAvatar(emoji) {
+            playerAvatarData = emoji;
+            renderProfileAvatar("profileAvatarBig");
+            playTone(850, "sine", 0.15);
+        }
+
+        function saveVIPProfile() {
+            let fname = document.getElementById("inputFullName").value.trim();
+            let uname = document.getElementById("inputUsername").value.trim();
+
+            if (fname === "") fname = "Chef Master";
+            if (uname === "") uname = "@chef804";
+            if (!uname.startsWith("@")) uname = "@" + uname;
+
+            playerName = fname;
+            playerUsername = uname;
+
+            localStorage.setItem("tycoon_player_fullname", playerName);
+            localStorage.setItem("tycoon_player_username", playerUsername);
+            localStorage.setItem("tycoon_player_avatar", playerAvatarData);
+
+            updateProfileUI();
+            renderProfilePageUI();
+            playCashRegisterSound();
+            alert("👑 VIP Profile Details Updated Successfully!");
+        }
+
+        const wheelSlices = [
+            { label: "0x", mult: 0, color: "#da3633" },
+            { label: "0.5x", mult: 0.5, color: "#d29922" },
+            { label: "1.5x", mult: 1.5, color: "#238636" },
+            { label: "2x", mult: 2, color: "#1f6feb" },
+            { label: "0x", mult: 0, color: "#da3633" },
+            { label: "5x", mult: 5, color: "#8957e5" },
+            { label: "10x VIP", mult: 10, color: "#f1e05a" },
+            { label: "1x", mult: 1, color: "#8b949e" }
+        ];
+        let wheelAngle = 0;
+        let isSpinning = false;
+
+        function drawWheel() {
+            const canvas = document.getElementById("wheelCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const numSlices = wheelSlices.length;
+            const sliceAngle = (2 * Math.PI) / numSlices;
+
+            ctx.clearRect(0, 0, 260, 260);
+
+            for (let i = 0; i < numSlices; i++) {
+                const angle = wheelAngle + i * sliceAngle;
+                ctx.beginPath();
+                ctx.fillStyle = wheelSlices[i].color;
+                ctx.moveTo(130, 130);
+                ctx.arc(130, 130, 120, angle, angle + sliceAngle);
+                ctx.lineTo(130, 130);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(130, 130);
+                ctx.rotate(angle + sliceAngle / 2);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 13px sans-serif";
+                ctx.textAlign = "right";
+                ctx.fillText(wheelSlices[i].label, 105, 5);
+                ctx.restore();
+            }
+        }
+
+        function openCasinoModal() {
+            if (casinoCooldown > 0) {
+                let m = Math.floor(casinoCooldown / 60);
+                let s = casinoCooldown % 60;
+                playLoseSound();
+                return alert(`⏳ VIP Wheel Next Spin Available In: ${m}m ${s}s!`);
+            }
+            playTone(900, "sine", 0.2);
+            document.getElementById("wheelModal").style.display = "flex";
+            drawWheel();
+        }
+
+        function closeCasinoModal() {
+            if (isSpinning) return;
+            playTone(400, "sine", 0.1);
+            document.getElementById("wheelModal").style.display = "none";
+        }
+
+        function openBlackjackModal() {
+            playTone(900, "sine", 0.2);
+            document.getElementById("blackjackModal").style.display = "flex";
+        }
+        function closeBlackjackModal() {
+            playTone(400, "sine", 0.1);
+            document.getElementById("blackjackModal").style.display = "none";
+        }
+        function playBlackjackRound() {
+            const bet = 500000;
+            if (coins < bet) {
+                playLoseSound();
+                return alert("❌ Need $500,000 Cash to play Blackjack!");
+            }
+            coins -= bet;
+
+            let playerScore = Math.floor(Math.random() * 10) + 12;
+            let dealerScore = Math.floor(Math.random() * 10) + 12;
+
+            document.getElementById("playerScoreVal").innerText = playerScore;
+            document.getElementById("dealerScoreVal").innerText = dealerScore;
+
+            if (playerScore > dealerScore && playerScore <= 21) {
+                let win = bet * 2; coins += win; addXP(100);
+                playWinFanfare();
+                alert(`🎉 YOU WON $${win.toLocaleString()}! (Your Score: ${playerScore} vs Dealer: ${dealerScore})`);
+            } else {
+                playLoseSound();
+                alert(`💥 DEALER WON! (Your Score: ${playerScore} vs Dealer: ${dealerScore})`);
+            }
+            saveGameData();
+        }
+
+        function executeWheelSpin() {
+            const bet = 100000;
+            if (coins < bet) {
+                playLoseSound();
+                return alert("❌ Insufficient balance for $100k Wheel Spin!");
+            }
+            if (isSpinning) return;
+
+            coins -= bet;
+            isSpinning = true;
+            document.getElementById("modalSpinBtn").disabled = true;
+
+            const winningIndex = Math.floor(Math.random() * wheelSlices.length);
+            const sliceAngle = (2 * Math.PI) / wheelSlices.length;
+            const targetSliceCenter = winningIndex * sliceAngle + sliceAngle / 2;
+            const targetAngle = (1.5 * Math.PI) - targetSliceCenter + (10 * 2 * Math.PI);
+
+            let currentStep = 0;
+            const totalSteps = 120;
+            const startAngle = wheelAngle;
+
+            const spinInterval = setInterval(() => {
+                currentStep++;
+                const progress = currentStep / totalSteps;
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                wheelAngle = startAngle + (targetAngle - startAngle) * easeOut;
+                drawWheel();
+                playTone(500 + Math.random() * 300, "triangle", 0.02);
+
+                if (currentStep >= totalSteps) {
+                    clearInterval(spinInterval);
+                    isSpinning = false;
+                    document.getElementById("modalSpinBtn").disabled = false;
+
+                    const prize = wheelSlices[winningIndex];
+                    const reward = bet * prize.mult;
+                    coins += reward;
+                    addXP(80);
+
+                    if (prize.mult > 1) {
+                        playWinFanfare();
+                    } else if (prize.mult === 0) {
+                        playLoseSound();
+                    } else {
+                        playSellSound();
+                    }
+
+                    alert(`🎉 VIP WHEEL STOPPED ON: ${prize.label}!\nYou Won: $${reward.toLocaleString()} Cash!`);
+
+                    casinoCooldown = 3600;
+                    localStorage.setItem("tycoon_casino_cd_v2", casinoCooldown);
+
+                    saveGameData();
+                    updateCasinoButtonUI();
+                    closeCasinoModal();
+                }
+            }, 25);
+        }
+
+        function updateCasinoButtonUI() {
+            const btn = document.getElementById("casinoWheelBtn");
+            if (casinoCooldown > 0) {
+                let m = Math.floor(casinoCooldown / 60);
+                let s = casinoCooldown % 60;
+                btn.innerText = `⏳ Wheel (${m}m ${s}s)`;
+                btn.style.opacity = "0.7";
+            } else {
+                btn.innerText = "Wheel ($100k)";
+                btn.style.opacity = "1.0";
+            }
+        }
+
+        function claimDailyBonus() {
+            let now = Date.now();
+            let elapsed = now - lastDailyClaim;
+            if (elapsed < 86400000 && lastDailyClaim !== 0) {
+                let hours = Math.ceil((86400000 - elapsed) / 3600000);
+                playLoseSound();
+                return alert(`⏳ Daily bonus already claimed! Next bonus in ~${hours} hours.`);
+            }
+            coins += 10000000;
+            addXP(250);
+            lastDailyClaim = now;
+            localStorage.setItem("tycoon_daily_bonus", lastDailyClaim);
+            playCashRegisterSound();
+            alert("🎉 $10,000,000 VIP Daily Bonus Claimed!");
+            saveGameData();
+            if (activeTab === 'elon') renderElonStore();
+        }
+
+        function takeBankLoan() {
+            if (bankLoan > 0) {
+                playLoseSound();
+                return alert("❌ Repay your existing loan first!");
+            }
+            bankLoan = 52500000;
+            coins += 50000000;
+            playCashRegisterSound();
+            saveGameData(); updateBankUI();
+            alert("🏦 $50,000,000 Bank Loan approved!");
+        }
+
+        function payBankLoan() {
+            if (bankLoan <= 0) {
+                playLoseSound();
+                return alert("You don't have any active loans!");
+            }
+            if (coins >= bankLoan) {
+                coins -= bankLoan;
+                bankLoan = 0;
+                playCashRegisterSound();
+                saveGameData(); updateBankUI();
+                alert("🎉 Loan fully paid off!");
+            } else {
+                playLoseSound();
+                alert("❌ Cash insufficient to pay back loan!");
+            }
+        }
+
+        function updateBankUI() {
+            document.getElementById("loanAmountText").innerText = "$" + bankLoan.toLocaleString();
+        }
+
+        function buyCryptoItem(idx) {
+            let item = cryptoProducts[idx];
+            if (coins >= item.price) {
+                coins -= item.price; item.qty++; item.buyPrice = item.price;
+                addXP(30); playBuySound(); saveGameData(); renderCryptoStore();
+            } else {
+                playLoseSound();
+                alert("❌ Not enough money!");
+            }
+        }
+        function sellCryptoItem(idx) {
+            let item = cryptoProducts[idx];
+            if (item.qty > 0) {
+                coins += item.price; item.qty--;
+                addXP(30); playSellSound(); saveGameData(); renderCryptoStore();
+            }
+        }
+        function overclockRigs() {
+            const cost = 2000000000;
+            if (coins >= cost && !cryptoOverclocked) {
+                coins -= cost; cryptoOverclocked = true;
+                localStorage.setItem("tycoon_crypto_overclock", "true");
+                playCashRegisterSound();
+                alert("⚡ Crypto rigs overclocked! Double mining yield activated!");
+                saveGameData();
+            } else if (cryptoOverclocked) {
+                playLoseSound();
+                alert("Already overclocked!");
+            } else {
+                playLoseSound();
+                alert("Need $2 Billion Cash for overclocking!");
+            }
+        }
+        function renderCryptoStore() {
+            let grid = document.getElementById("cryptoProductGrid"); grid.innerHTML = "";
+            let totalVal = 0;
+            cryptoProducts.forEach((item, idx) => {
+                let mult = cryptoOverclocked ? 2 : 1;
+                totalVal += (item.price * mult) * item.qty;
+                let changeClass = item.change >= 0 ? "price-up" : "price-down";
+                let changeSign = item.change >= 0 ? "▲ +" : "▼ ";
+                grid.innerHTML += `
+                    <div class="elon-card" style="border-color: rgba(240,140,0,0.4);">
+                        <div class="elon-card-icon">${item.icon}</div>
+                        <div class="elon-card-title" style="color:#f08c00;">${item.name}</div>
+                        <div class="elon-card-price">$${(item.price * mult).toLocaleString()}</div>
+                        <div class="elon-card-change ${changeClass}">${changeSign}${item.change.toFixed(1)}%</div>
+                        <div class="elon-card-qty">Owned: <b>${item.qty}</b></div>
+                        <div class="elon-card-btns">
+                            <button class="btn-ebuy" onclick="buyCryptoItem(${idx})">BUY</button>
+                            <button class="btn-esell" onclick="sellCryptoItem(${idx})">SELL</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById("cryptoPortfolioVal").innerText = "$" + totalVal.toLocaleString();
+        }
+
+        function buyIpoItem(idx) {
+            let item = ipoProducts[idx];
+            if (coins >= item.price) {
+                coins -= item.price; item.qty++; item.buyPrice = item.price;
+                addXP(60); playBuySound(); saveGameData(); renderIpoStore();
+            } else {
+                playLoseSound();
+                alert("❌ Not enough money for IPO shares!");
+            }
+        }
+        function sellIpoItem(idx) {
+            let item = ipoProducts[idx];
+            if (item.qty > 0) {
+                coins += Math.round(item.price * 1.35); item.qty--;
+                addXP(50); playSellSound(); saveGameData(); renderIpoStore();
+            }
+        }
+        function renderIpoStore() {
+            let grid = document.getElementById("ipoProductGrid"); grid.innerHTML = "";
+            let totalVal = 0;
+            ipoProducts.forEach((item, idx) => {
+                totalVal += item.price * item.qty;
+                let changeClass = item.change >= 0 ? "price-up" : "price-down";
+                let changeSign = item.change >= 0 ? "▲ +" : "▼ ";
+                grid.innerHTML += `
+                    <div class="elon-card" style="border-color: rgba(14,165,233,0.4);">
+                        <div class="elon-card-icon">${item.icon}</div>
+                        <div class="elon-card-title" style="color:#0ea5e9;">${item.name}</div>
+                        <div class="elon-card-price">$${item.price.toLocaleString()}</div>
+                        <div class="elon-card-change ${changeClass}">${changeSign}${item.change.toFixed(1)}%</div>
+                        <div class="elon-card-qty">Owned: <b>${item.qty}</b></div>
+                        <div class="elon-card-btns">
+                            <button class="btn-ebuy" onclick="buyIpoItem(${idx})">BUY</button>
+                            <button class="btn-esell" onclick="sellIpoItem(${idx})">SELL</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById("ipoPortfolioVal").innerText = "$" + totalVal.toLocaleString();
+        }
+
+        function buyGarageCar(idx) {
+            let item = garageProducts[idx];
+            if (coins >= item.price) {
+                coins -= item.price; item.qty++; item.price = Math.round(item.price * 1.25);
+                addXP(150); playBuySound(); saveGameData(); renderGarageStore();
+            } else {
+                playLoseSound();
+                alert("❌ Need more cash for this supercar!");
+            }
+        }
+
+        function sellGarageCar(idx) {
+            let item = garageProducts[idx];
+            if (item.qty > 0) {
+                let refund = Math.round(item.price * 0.8);
+                coins += refund; item.qty--; item.price = Math.max(item.basePrice, Math.round(item.price / 1.25));
+                playSellSound(); saveGameData(); renderGarageStore();
+                alert(`💰 Sold 1 ${item.name} for $${refund.toLocaleString()} Cash!`);
+            } else {
+                playLoseSound();
+                alert("⚠️ You don't own this vehicle to sell!");
+            }
+        }
+
+        function renderGarageStore() {
+            let grid = document.getElementById("garageProductGrid"); grid.innerHTML = "";
+            let totalFleet = 0; let totalBoost = 0;
+            garageProducts.forEach((item, idx) => {
+                totalFleet += item.price * item.qty;
+                totalBoost += item.boost * item.qty;
+                grid.innerHTML += `
+                    <div class="elon-card" style="border-color: rgba(224,49,49,0.4);">
+                        <div style="width: 100%; height: 90px; border-radius: 8px; overflow: hidden; margin-bottom: 6px; background: #000;">
+                            <img src="${item.img}" style="width: 100%; height: 100%; object-fit: cover;" />
+                        </div>
+                        <div class="elon-card-title" style="color:#ff6b6b;">${item.name}</div>
+                        <div class="elon-card-price">$${item.price.toLocaleString()}</div>
+                        <div class="elon-card-change price-up">+${(item.boost * 100).toFixed(0)}% Speed Boost</div>
+                        <div class="elon-card-qty">Owned: <b>${item.qty}</b></div>
+                        <div class="elon-card-btns">
+                            <button class="btn-ebuy" onclick="buyGarageCar(${idx})">BUY</button>
+                            <button class="btn-esell" onclick="sellGarageCar(${idx})">SELL</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById("garageNetVal").innerText = "$" + totalFleet.toLocaleString();
+            document.getElementById("garageBoostVal").innerText = `Speed Multiplier: ${(1 + totalBoost).toFixed(2)}x Passive Income`;
+        }
+
+        function buyRealEstate(idx) {
+            let item = realEstateList[idx];
+            if (coins >= item.price) {
+                coins -= item.price;
+                item.qty++;
+                item.price = Math.round(item.price * 1.18);
+                addXP(100); playBuySound(); saveGameData(); renderRealEstateStore();
+            } else {
+                playLoseSound();
+                alert("❌ Not enough money to buy business!");
+            }
+        }
+
+        function sellRealEstate(idx) {
+            let item = realEstateList[idx];
+            if (item.qty > 0) {
+                let refund = Math.round(item.price * 0.85);
+                coins += refund;
+                item.qty--;
+                item.price = Math.max(item.basePrice, Math.round(item.price / 1.18));
+                playSellSound(); saveGameData(); renderRealEstateStore();
+                alert(`💰 Sold 1 unit for $${refund.toLocaleString()} Cash!`);
+            } else {
+                playLoseSound();
+                alert("⚠️ You don't own any units to sell!");
+            }
+        }
+
+        function closeRealEstate(idx) {
+            let item = realEstateList[idx];
+            if (item.qty > 0) {
+                if (confirm(`⚠️ Liquidate all ${item.qty} units of ${item.name}?`)) {
+                    let totalRefund = 0;
+                    for (let i = 0; i < item.qty; i++) {
+                        totalRefund += Math.round(item.basePrice * 0.8);
+                    }
+                    coins += totalRefund;
+                    item.qty = 0; item.price = item.basePrice;
+                    playSellSound(); saveGameData(); renderRealEstateStore();
+                    alert(`🏢 Liquidated for +$${totalRefund.toLocaleString()} Cash!`);
+                }
+            } else {
+                playLoseSound();
+                alert("⚠️ Business not owned!");
+            }
+        }
+
+        function renderRealEstateStore() {
+            let grid = document.getElementById("realEstateGrid"); grid.innerHTML = "";
+            let totalIncome = 0;
+            let carBoost = 0; garageProducts.forEach(c => carBoost += c.boost * c.qty);
+            let petBoost = 0; petsList.forEach(p => petBoost += p.mult * p.qty);
+
+            realEstateList.forEach((item, idx) => {
+                totalIncome += item.income * item.qty;
+                grid.innerHTML += `
+                    <div class="elon-card" style="border-color: rgba(35,134,54,0.4);">
+                        <div class="elon-card-icon">${item.icon}</div>
+                        <div class="elon-card-title" style="color:#3fb950;">${item.name}</div>
+                        <div class="elon-card-price">$${item.price.toLocaleString()}</div>
+                        <div class="elon-card-change price-up">+ $${(item.income * (1 + prestigeLevel * 0.25 + carBoost + petBoost)).toLocaleString()}/sec</div>
+                        <div class="elon-card-qty">Owned: <b>${item.qty}</b></div>
+                        <div class="elon-card-btns">
+                            <button class="btn-ebuy" onclick="buyRealEstate(${idx})">BUY</button>
+                            <button class="btn-esell" onclick="sellRealEstate(${idx})">SELL</button>
+                            <button class="btn-eclose" onclick="closeRealEstate(${idx})">CLOSE</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById("passiveRateVal").innerText = `+$${Math.round(totalIncome * (1 + prestigeLevel * 0.25 + carBoost + petBoost)).toLocaleString()} / sec`;
+        }
+
+        function buySyndicate(idx) {
+            let item = syndicateList[idx];
+            if (coins >= item.price) {
+                coins -= item.price;
+                item.qty++;
+                item.price = Math.round(item.price * 1.3);
+                addXP(200); playBuySound(); saveGameData(); renderSyndicateStore();
+            } else {
+                playLoseSound();
+                alert("❌ Insufficient funds for Syndicate asset!");
+            }
+        }
+
+        function sellSyndicate(idx) {
+            let item = syndicateList[idx];
+            if (item.qty > 0) {
+                let refund = Math.round(item.price * 0.75);
+                coins += refund;
+                item.qty--;
+                playSellSound(); saveGameData(); renderSyndicateStore();
+                alert(`💰 Divested Syndicate asset for +$${refund.toLocaleString()}!`);
+            } else {
+                playLoseSound();
+                alert("⚠️ You do not own this asset!");
+            }
+        }
+
+        function launchSyndicateRaid() {
+            const cost = 500000000;
+            if (coins >= cost) {
+                coins -= cost;
+                let success = Math.random() > 0.35;
+                if (success) {
+                    let loot = 1500000000;
+                    coins += loot; addXP(300); playWinFanfare();
+                    alert(`⚔️ Corporate Takeover Successful! Loot seized: +$${loot.toLocaleString()} Cash!`);
+                } else {
+                    playLoseSound();
+                    alert("💥 Raid Repelled! Rival syndicates fought back and you lost the operation fee.");
+                }
+                saveGameData(); renderSyndicateStore();
+            } else {
+                playLoseSound();
+                alert("❌ Hostile takeover requires $500 Million Cash!");
+            }
+        }
+
+        function renderSyndicateStore() {
+            let grid = document.getElementById("syndicateGrid"); grid.innerHTML = "";
+            let totalInfluence = 0; let totalTribute = 0;
+            syndicateList.forEach((item, idx) => {
+                totalInfluence += item.qty * 100;
+                totalTribute += item.tribute * item.qty;
+                grid.innerHTML += `
+                    <div class="elon-card" style="border-color: rgba(124,58,237,0.4);">
+                        <div class="elon-card-icon">${item.icon}</div>
+                        <div class="elon-card-title" style="color:#a78bfa;">${item.name}</div>
+                        <div class="elon-card-price">$${item.price.toLocaleString()}</div>
+                        <div class="elon-card-change price-up">+ $${item.tribute.toLocaleString()} tribute/sec</div>
+                        <div class="elon-card-qty">Owned: <b>${item.qty}</b></div>
+                        <div class="elon-card-btns">
+                            <button class="btn-ebuy" onclick="buySyndicate(${idx})">BUY</button>
+                            <button class="btn-esell" onclick="sellSyndicate(${idx})">SELL</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById("syndicatePowerVal").innerText = `Influence: ${totalInfluence} pts | Tribute: +$${totalTribute.toLocaleString()}/s`;
+        }
+
+        function adoptMysteryPet() {
+            let cost = 50000000;
+            if (coins >= cost) {
+                coins -= cost;
+                let randomPet = petsList[Math.floor(Math.random() * petsList.length)];
+                randomPet.qty++;
+                addXP(150); playCashRegisterSound();
+                alert(`🐾 Adopted a ${randomPet.icon} ${randomPet.name}! Passive revenue boost increased!`);
+                saveGameData(); renderPetsStore();
+            } else {
+                playLoseSound();
+                alert("❌ Mystery pet adoption costs $50 Million Cash!");
+            }
+        }
+
+        function renderPetsStore() {
+            let grid = document.getElementById("petsGrid"); grid.innerHTML = "";
+            let totalPetMult = 0;
+            petsList.forEach((item, idx) => {
+                totalPetMult += item.mult * item.qty;
+                grid.innerHTML += `
+                    <div class="elon-card" style="border-color: rgba(236,72,153,0.4);">
+                        <div class="elon-card-icon">${item.icon}</div>
+                        <div class="elon-card-title" style="color:#f472b6;">${item.name}</div>
+                        <div class="elon-card-price">$${item.price.toLocaleString()}</div>
+                        <div class="elon-card-change price-up">+${(item.mult * 100).toFixed(0)}% Income Boost</div>
+                        <div class="elon-card-qty">Owned: <b>${item.qty}</b></div>
+                        <div class="elon-card-btns" style="justify-content:center;">
+                            <span style="font-size:10px; color:#8b949e; padding:4px;">Guardian Active</span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById("petsVal").innerText = `Total Boost: +${(totalPetMult * 100).toFixed(0)}% Revenue`;
+        }
+
+        function triggerPrestige() {
+            if (coins >= 100000000000) {
+                if (confirm("⚠️ Prestige Empire? Reset cash & items for +25% Global Income Multiplier!")) {
+                    coins = 100000000;
+                    prestigeLevel++;
+                    elonProducts.forEach(i => i.qty = 0);
+                    pubgProducts.forEach(i => i.qty = 0);
+                    p804Products.forEach(i => i.qty = 0);
+                    cryptoProducts.forEach(i => i.qty = 0);
+                    ipoProducts.forEach(i => i.qty = 0);
+                    garageProducts.forEach(i => i.qty = 0);
+                    realEstateList.forEach(i => i.qty = 0);
+                    syndicateList.forEach(i => i.qty = 0);
+                    petsList.forEach(i => i.qty = 0);
+
+                    localStorage.setItem("tycoon_prestige_level", prestigeLevel);
+                    saveGameData();
+                    playWinFanfare();
+                    alert(`💎 Prestige Complete! You are now Level ${prestigeLevel}!`);
+                    renderPrestigeUI();
+                }
+            } else {
+                playLoseSound();
+                alert("❌ Rebirth requires at least $100 Billion Cash!");
+            }
+        }
+
+        function renderPrestigeUI() {
+            document.getElementById("prestigeLevelVal").innerText = `Level ${prestigeLevel}`;
+            document.getElementById("prestigeBonusVal").innerText = `Income Boost: +${prestigeLevel * 25}%`;
+        }
+
+        function generateElonShareLink() {
+            let spent = 0; elonProducts.forEach(i => { spent += i.basePrice * i.qty; });
+            let netVal = elonNetWorth + coins - spent;
+            let data = { type: "elon", name: playerName, netWorth: netVal, coins: coins };
+            let encoded = btoa(JSON.stringify(data));
+            let shareUrl = window.location.origin + window.location.pathname + "?playerData=" + encoded;
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                playTone(1000, "sine", 0.15);
+                alert("🚀 Elon Musk's Store Link Copied!");
+            });
+        }
+
+        function generatePubgShareLink() {
+            let spent = 0; pubgProducts.forEach(i => { spent += i.basePrice * i.qty; });
+            let netVal = pubgNetWorth + coins - spent;
+            let data = { type: "pubg", name: playerName, netWorth: netVal, coins: coins };
+            let encoded = btoa(JSON.stringify(data));
+            let shareUrl = window.location.origin + window.location.pathname + "?playerData=" + encoded;
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                playTone(1000, "sine", 0.15);
+                alert("🔥 PUBG Store Link Copied!");
+            });
+        }
+
+        function generateP804ShareLink() {
+            let spent = 0; p804Products.forEach(i => { spent += i.basePrice * i.qty; });
+            let netVal = p804NetWorth + coins - spent;
+            let data = { type: "p804", name: playerName, netWorth: netVal, coins: coins };
+            let encoded = btoa(JSON.stringify(data));
+            let shareUrl = window.location.origin + window.location.pathname + "?playerData=" + encoded;
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                playTone(1000, "sine", 0.15);
+                alert("⚡ Pubiking804 Link Copied!");
+            });
+        }
+
+        function checkSharedPlayer() {
+            let params = new URLSearchParams(window.location.search);
+            if (params.has("playerData")) {
+                try {
+                    let decoded = JSON.parse(atob(params.get("playerData")));
+                    let banner = document.getElementById("shareBanner");
+                    banner.style.display = "block";
+                    document.getElementById("shareBannerText").innerText = `🎮 Challenge from ${decoded.name}! Worth: $${decoded.netWorth.toLocaleString()}`;
+                } catch(e){}
+            }
+        }
+
+        function downloadGameFile() {
+            playTone(800, "sine", 0.2);
+            let htmlContent = document.documentElement.outerHTML;
+            let blob = new Blob([htmlContent], { type: 'text/html' });
+            let a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Tycoon_Empire_804.html';
+            a.click();
+        }
+
+        function updateProfileUI() {
+            renderProfileAvatar("pAvatar");
+            document.getElementById("pName").innerText = playerName;
+            document.getElementById("pUserTag").innerText = "(" + playerUsername + ")";
+            document.getElementById("pLevel").innerText = playerLevel;
+            let xpNeeded = playerLevel * 500;
+            let pct = Math.min(100, Math.floor((playerXP / xpNeeded) * 100));
+            document.getElementById("xpBarFill").style.width = pct + "%";
+        }
+
+        function buyAutoBot() {
+            const botCost = 1000000000000;
+            if (coins >= botCost && !autoBotHired) {
+                coins -= botCost; autoBotHired = true;
+                localStorage.setItem("tycoon_bot_active", "true");
+                document.getElementById("botBtn").innerText = "🤖 Auto-Trading AI Bot: ACTIVE ✔";
+                playCashRegisterSound();
+                alert("🤖 $1 Trillion Auto-Trading AI Bot Active!");
+                saveGameData();
+            } else if (autoBotHired) { 
+                playLoseSound();
+                alert("The bot is already active!"); 
+            } else { 
+                playLoseSound();
+                alert("$1 Trillion in cash is required for the bot!");
+            }
+        }
+
+        function buyElonInsurance() {
+            const insCost = 50000000000;
+            if (coins >= insCost && !elonInsuranceActive) {
+                coins -= insCost; elonInsuranceActive = true;
+                localStorage.setItem("tycoon_elon_ins", "true");
+                playCashRegisterSound();
+                alert("🛡️ Portfolio Insurance Active!");
+                saveGameData();
+            } else if (elonInsuranceActive) { 
+                playLoseSound();
+                alert("Insurance already active!"); 
+            } else { 
+                playLoseSound();
+                alert("$50 billion in cash is required for insurance!"); 
+            }
+        }
+
+        function hireEliteGuards() {
+            const cost = 100000000000;
+            if (coins >= cost && !eliteGuardsActive) {
+                coins -= cost; eliteGuardsActive = true;
+                localStorage.setItem("tycoon_elite_guards", "true");
+                playCashRegisterSound();
+                alert("💂 Elite security bodyguards hired! Full asset defense active!");
+                saveGameData();
+            } else if (eliteGuardsActive) {
+                playLoseSound();
+                alert("Guards are already on duty!");
+            } else {
+                playLoseSound();
+                alert("Need $100 Billion Cash for Elite Guards!");
+            }
+        }
+
+        function launchSpaceMission() {
+            const cost = 10000000000;
+            if (coins >= cost) {
+                coins -= cost;
+                let returns = [20000000000, 35000000000, 50000000000][Math.floor(Math.random() * 3)];
+                coins += returns; addXP(200); playRocketSound();
+                alert(`🚀 Space Mission Successful! Return: +$${returns.toLocaleString()}`);
+                saveGameData(); renderElonStore();
+            } else {
+                playLoseSound();
+                alert("❌ $10 billion in cash is required for the space mission!");
+            }
+        }
+
+        function spinPubgCrate() {
+            if (pubgCrateCooldown > 0) {
+                let mins = Math.floor(pubgCrateCooldown / 60);
+                let secs = pubgCrateCooldown % 60;
+                playLoseSound();
+                return alert(`⏳ Crate available in ${mins}m ${secs}s.`);
+            }
+            if (coins >= 5000) {
+                coins -= 5000;
+                let reward = [10000, 25000, 50000, 100000][Math.floor(Math.random() * 4)];
+                coins += reward; addXP(50); playCashRegisterSound();
+                pubgCrateCooldown = 300; 
+                localStorage.setItem("tycoon_pubg_crate_cd", pubgCrateCooldown);
+                alert(`🎁 PUBG Crate Opened! +$${reward.toLocaleString()} UC Reward!`);
+                saveGameData(); renderPubgStore();
+            } else {
+                playLoseSound();
+                alert("❌ Need $5,000 Cash!");
+            }
+        }
+
+        function startClanWar() {
+            const cost = 10000;
+            if (coins >= cost) {
+                coins -= cost;
+                let won = Math.random() > 0.3; 
+                if (won) {
+                    let winPayout = 30000;
+                    coins += winPayout; addXP(100); playWinFanfare();
+                    alert(`⚔️ Victory! Reward: +$${winPayout.toLocaleString()} UC!`);
+                } else {
+                    playLoseSound();
+                    alert("💥 Defeat! Clan lost the battle.");
+                }
+                saveGameData(); renderPubgStore();
+            } else {
+                playLoseSound();
+                alert("❌ Clan War entry fee is $10,000 Cash!");
+            }
+        }
+
+        function stakeP804Vault() {
+            let totalQty = 0; p804Products.forEach(i => totalQty += i.qty);
+            if (totalQty > 0) {
+                let payout = totalQty * 2500;
+                coins += payout; addXP(40); playCashRegisterSound();
+                alert(`⚡ Staking Payout Collected: +$${payout.toLocaleString()}`);
+                saveGameData(); renderP804Store();
+            } else {
+                playLoseSound();
+                alert("⚠️ Buy at least 1 Pubiking804 item to stake!");
+            }
+        }
+
+        function buy804SyndicatePass() {
+            const cost = 50000000;
+            if (coins >= cost && !p804SyndicateActive) {
+                coins -= cost; p804SyndicateActive = true;
+                localStorage.setItem("tycoon_p804_syndicate", "true");
+                document.getElementById("p804SyndicateBtn").innerText = "👑 804 Royalty Syndicate: ACTIVE ✔";
+                playCashRegisterSound();
+                alert("👑 804 Royalty Syndicate Activated!");
+                saveGameData(); renderP804Store();
+            } else if (p804SyndicateActive) { 
+                playLoseSound();
+                alert("Syndicate Pass is active!"); 
+            } else { 
+                playLoseSound();
+                alert("❌ Syndicate Pass requires $50,000,000 Cash!"); 
+            }
+        }
+
+        function renderElonStore() {
+            let spent = 0; elonProducts.forEach(item => { spent += item.basePrice * item.qty; });
+            let currentBudget = elonNetWorth + coins - spent;
+
+            document.getElementById("elonBudgetVal").innerText = "$" + currentBudget.toLocaleString();
+            let badge = " Millionaire 💰";
+            if (spent >= 100000000) badge = "💎 Billionaire Investor";
+            if (spent >= 100000000000) badge = "👑 Trillionaire Emperor";
+            document.getElementById("badgeTitle").innerText = "Badge: " + badge;
+
+            if(autoBotHired) document.getElementById("botBtn").innerText = "🤖 Auto-Trading AI Bot: ACTIVE ✔";
+
+            let grid = document.getElementById("elonProductGrid"); grid.innerHTML = "";
+            elonProducts.forEach((item, idx) => {
+                let changeClass = item.change >= 0 ? "price-up" : "price-down";
+                let changeSign = item.change >= 0 ? "▲ +" : "▼ ";
+                let pnl = item.qty > 0 ? (item.price - item.buyPrice) * item.qty : 0;
+                let pnlString = pnl >= 0 ? `<span style="color:#3fb950;">+$${pnl.toLocaleString()}</span>` : `<span style="color:#f85149;">-$${Math.abs(pnl).toLocaleString()}</span>`;
+
+                grid.innerHTML += `
+                    <div class="elon-card">
+                        <div class="elon-card-icon">${item.icon}</div>
+                        <div class="elon-card-title">${item.name}</div>
+                        <div class="elon-card-price">$${item.price.toLocaleString()}</div>
+                        <div class="elon-card-change ${changeClass}">${changeSign}${item.change.toFixed(1)}%</div>
+                        <div class="elon-card-qty">Owned: <b>${item.qty}</b> ${item.qty>0?`| PnL: ${pnlString}`:''}</div>
+                        <div class="elon-card-btns">
+                            <button class="btn-ebuy" onclick="buyNealItem(${idx})">BUY</button>
+                            <button class="btn-esell" onclick="sellNealItem(${idx})">SELL</button>
+                            <button class="btn-eshort" onclick="shortNealItem(${idx})">SHORT</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderPubgStore() {
+            let spent = 0; pubgProducts.forEach(item => { spent += item.basePrice * item.qty; });
+            let currentBudget = pubgNetWorth + coins - spent;
+
+            document.getElementById("pubgBudgetVal").innerText = "$" + currentBudget.toLocaleString();
+            let badge = " 👑 Conqueror Lord";
+            if (spent >= 100000) badge = "🔥 Mythic Collector";
+            document.getElementById("pubgBadgeTitle").innerText = "Badge: " + badge;
+
+            let grid = document.getElementById("pubgProductGrid"); grid.innerHTML = "";
+            pubgProducts.forEach((item, idx) => {
+                let changeClass = item.change >= 0 ? "price-up" : "price-down";
+                let changeSign = item.change >= 0 ? "▲ +" : "▼ ";
+                let pnl = item.qty > 0 ? (item.price - item.buyPrice) * item.qty : 0;
+                let pnlString = pnl >= 0 ? `<span style="color:#3fb950;">+$${pnl.toLocaleString()}</span>` : `<span style="color:#f85149;">-$${Math.abs(pnl).toLocaleString()}</span>`;
+
+                grid.innerHTML += `
+                    <div class="elon-card" style="border-color: rgba(210,153,34,0.3);">
+                        <div class="elon-card-icon">${item.icon}</div>
+                        <div class="elon-card-title" style="color:#d29922;">${item.name}</div>
+                        <div class="elon-card-price">$${item.price.toLocaleString()}</div>
+                        <div class="elon-card-change ${changeClass}">${changeSign}${item.change.toFixed(1)}%</div>
+                        <div class="elon-card-qty">Owned: <b>${item.qty}</b> ${item.qty>0?`| PnL: ${pnlString}`:''}</div>
+                        <div class="elon-card-btns">
+                            <button class="btn-ebuy" onclick="buyPubgItem(${idx})">BUY</button>
+                            <button class="btn-esell" onclick="sellPubgItem(${idx})">SELL</button>
+                            <button class="btn-eshort" onclick="shortPubgItem(${idx})">SHORT</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderP804Store() {
+            let spent = 0; p804Products.forEach(item => { spent += item.basePrice * item.qty; });
+            let currentBudget = p804NetWorth + coins - spent;
+
+            document.getElementById("p804BudgetVal").innerText = "$" + currentBudget.toLocaleString();
+            let grid = document.getElementById("p804ProductGrid"); grid.innerHTML = "";
+            p804Products.forEach((item, idx) => {
+                let changeClass = item.change >= 0 ? "price-up" : "price-down";
+                let changeSign = item.change >= 0 ? "▲ +" : "▼ ";
+                let pnl = item.qty > 0 ? (item.price - item.buyPrice) * item.qty : 0;
+                let pnlString = pnl >= 0 ? `<span style="color:#3fb950;">+$${pnl.toLocaleString()}</span>` : `<span style="color:#f85149;">-$${Math.abs(pnl).toLocaleString()}</span>`;
+
+                grid.innerHTML += `
+                    <div class="elon-card" style="border-color: rgba(137,87,229,0.3);">
+                        <div class="elon-card-icon">${item.icon}</div>
+                        <div class="elon-card-title" style="color:#8957e5;">${item.name}</div>
+                        <div class="elon-card-price">$${item.price.toLocaleString()}</div>
+                        <div class="elon-card-change ${changeClass}">${changeSign}${item.change.toFixed(1)}%</div>
+                        <div class="elon-card-qty">Owned: <b>${item.qty}</b> ${item.qty>0?`| PnL: ${pnlString}`:''}</div>
+                        <div class="elon-card-btns">
+                            <button class="btn-ebuy" onclick="buyP804Item(${idx})">BUY</button>
+                            <button class="btn-esell" onclick="sellP804Item(${idx})">SELL</button>
+                            <button class="btn-eshort" onclick="shortP804Item(${idx})">SHORT</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function buyNealItem(idx) {
+            let item = elonProducts[idx];
+            let spent = 0; elonProducts.forEach(i => { spent += i.basePrice * i.qty; });
+            if (elonNetWorth + coins - spent >= item.price) {
+                item.buyPrice = item.price; item.qty++; addXP(20); playBuySound(); saveGameData(); renderElonStore();
+            } else {
+                playLoseSound();
+                alert("❌ Not enough money!");
+            }
+        }
+
+        function sellNealItem(idx) {
+            let item = elonProducts[idx];
+            if (item.qty > 0) {
+                coins += Math.max(0, item.price - item.buyPrice); item.qty--; playSellSound(); saveGameData(); renderElonStore();
+            } else {
+                playLoseSound();
+            }
+        }
+
+        function shortNealItem(idx) {
+            let item = elonProducts[idx];
+            if (item.change < 0) {
+                let gain = Math.round(item.price * 0.15);
+                coins += gain; 
+                addXP(25);
+                playShortSound(); 
+                alert(`📉 Short Profit! Market RED (-${Math.abs(item.change).toFixed(1)}%) You received +$${gain.toLocaleString()} Cash received!`); 
+                saveGameData(); 
+                renderElonStore();
+            } else {
+                playLoseSound();
+                alert("❌ Short Failed! The market is currently positive (+%). Shorting only works in a negative (-%) market!");
+            }
+        }
+
+        function buyPubgItem(idx) {
+            let item = pubgProducts[idx];
+            let spent = 0; pubgProducts.forEach(i => { spent += i.basePrice * i.qty; });
+            if (pubgNetWorth + coins - spent >= item.price) {
+                item.buyPrice = item.price; item.qty++; addXP(20); playBuySound(); saveGameData(); renderPubgStore();
+            } else {
+                playLoseSound();
+                alert("❌ Not enough money!");
+            }
+        }
+
+        function sellPubgItem(idx) {
+            let item = pubgProducts[idx];
+            if (item.qty > 0) {
+                coins += Math.max(0, item.price - item.buyPrice); item.qty--; playSellSound(); saveGameData(); renderPubgStore();
+            } else {
+                playLoseSound();
+            }
+        }
+
+        function shortPubgItem(idx) {
+            let item = pubgProducts[idx];
+            if (item.change < 0) {
+                let gain = Math.round(item.price * 0.15);
+                coins += gain; 
+                addXP(25);
+                playShortSound(); 
+                alert(`📉 PUBG Short Gain: +$${gain.toLocaleString()} UC Cash!`); 
+                saveGameData(); 
+                renderPubgStore();
+            } else {
+                playLoseSound();
+                alert("❌ Short Failed! The PUBG item price is positive (+%). Shorting is only possible when it is negative (-%)!");
+            }
+        }
+
+        function buyP804Item(idx) {
+            let item = p804Products[idx];
+            let spent = 0; p804Products.forEach(i => { spent += i.basePrice * i.qty; });
+            if (p804NetWorth + coins - spent >= item.price) {
+                item.buyPrice = item.price; item.qty++; addXP(20); playBuySound(); saveGameData(); renderP804Store();
+            } else {
+                playLoseSound();
+                alert("❌ Not enough money!");
+            }
+        }
+
+        function sellP804Item(idx) {
+            let item = p804Products[idx];
+            if (item.qty > 0) {
+                coins += Math.max(0, item.price - item.buyPrice); item.qty--; playSellSound(); saveGameData(); renderP804Store();
+            } else {
+                playLoseSound();
+            }
+        }
+
+        function shortP804Item(idx) {
+            let item = p804Products[idx];
+            if (item.change < 0) {
+                let gain = Math.round(item.price * 0.15);
+                coins += gain; 
+                addXP(25);
+                playShortSound(); 
+                alert(`📉 Pubiking804 Short Gain: +$${gain.toLocaleString()} Cash!`); 
+                saveGameData(); 
+                renderP804Store();
+            } else {
+                playLoseSound();
+                alert("❌ Short Failed! The Pubiking804 item price is positive (+%). Shorting is only possible when it is negative (-%)!");
+            }
+        }
+
+        function saveGameData() {
+            localStorage.setItem("tycoon_coins", coins);
+            localStorage.setItem("tycoon_bank_loan", bankLoan);
+            localStorage.setItem("tycoon_elon_inv7", JSON.stringify(elonProducts));
+            localStorage.setItem("tycoon_pubg_inv2", JSON.stringify(pubgProducts));
+            localStorage.setItem("tycoon_p804_inv2", JSON.stringify(p804Products));
+            localStorage.setItem("tycoon_crypto_inv", JSON.stringify(cryptoProducts));
+            localStorage.setItem("tycoon_ipo_inv", JSON.stringify(ipoProducts));
+            localStorage.setItem("tycoon_garage_inv_v4", JSON.stringify(garageProducts));
+            localStorage.setItem("tycoon_realestate_v2", JSON.stringify(realEstateList));
+            localStorage.setItem("tycoon_syndicate_v1", JSON.stringify(syndicateList));
+            localStorage.setItem("tycoon_pets_v1", JSON.stringify(petsList));
+        }
+
+        // Passive Income & Market fluctuation loop loop fixed
+        setInterval(() => {
+            let totalIncome = 0;
+            let carBoost = 0; garageProducts.forEach(c => carBoost += c.boost * c.qty);
+            let petBoost = 0; petsList.forEach(p => petBoost += p.mult * p.qty);
+            let syndicateTribute = 0; syndicateList.forEach(s => syndicateTribute += s.tribute * s.qty);
+
+            realEstateList.forEach(item => {
+                totalIncome += item.income * item.qty;
+            });
+
+            let finalIncome = Math.round((totalIncome + syndicateTribute) * (1 + prestigeLevel * 0.25 + carBoost + petBoost));
+            coins += finalIncome;
+
+            if (casinoCooldown > 0) {
+                casinoCooldown--;
+                localStorage.setItem("tycoon_casino_cd_v2", casinoCooldown);
+                updateCasinoButtonUI();
+            }
+
+            if (pubgCrateCooldown > 0) {
+                pubgCrateCooldown--;
+                localStorage.setItem("tycoon_pubg_crate_cd", pubgCrateCooldown);
+            }
+
+            // Fluctuate prices
+            let allProductArrays = [elonProducts, pubgProducts, p804Products, cryptoProducts, ipoProducts];
+            allProductArrays.forEach(arr => {
+                arr.forEach(item => {
+                    let pct = (Math.random() * 12 - 5.8);
+                    item.change = pct;
+                    item.price = Math.max(1, Math.round(item.basePrice * (1 + pct / 100)));
+                });
+            });
+
+            saveGameData();
+            if (activeTab === 'elon') renderElonStore();
+            if (activeTab === 'pubg') renderPubgStore();
+            if (activeTab === 'p804') renderP804Store();
+            if (activeTab === 'crypto') renderCryptoStore();
+            if (activeTab === 'ipo') renderIpoStore();
+            if (activeTab === 'realestate') renderRealEstateStore();
+            if (activeTab === 'syndicate') renderSyndicateStore();
+            updateProfileUI();
+        }, 1000);
+
+        window.onload = function() {
+            checkSharedPlayer();
+            updateProfileUI();
+            updateBankUI();
+            switchTab('elon');
+        };
+    </script>
+</body>
+</html>
